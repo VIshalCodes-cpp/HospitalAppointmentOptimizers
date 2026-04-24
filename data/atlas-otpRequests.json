@@ -1,0 +1,30 @@
+[
+  {
+    "requestId": "OTP-2026-001",
+    "username": "patient",
+    "role": "patient",
+    "email": "patient@hospitaloptimizer.in",
+    "otpCode": "458932",
+    "isVerified": true,
+    "attempts": 1,
+    "maxAttempts": 5,
+    "createdAt": "2026-04-23T14:00:00Z",
+    "expiresAt": "2026-04-23T14:10:00Z",
+    "verifiedAt": "2026-04-23T14:03:00Z",
+    "passwordResetAt": "2026-04-23T14:05:00Z"
+  },
+  {
+    "requestId": "OTP-2026-002",
+    "username": "doctor",
+    "role": "doctor",
+    "email": "doctor@hospitaloptimizer.in",
+    "otpCode": "623891",
+    "isVerified": false,
+    "attempts": 2,
+    "maxAttempts": 5,
+    "createdAt": "2026-04-23T15:30:00Z",
+    "expiresAt": "2026-04-23T15:40:00Z",
+    "verifiedAt": null,
+    "passwordResetAt": null
+  }
+]

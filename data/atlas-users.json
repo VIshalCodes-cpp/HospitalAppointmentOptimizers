@@ -1,0 +1,40 @@
+[
+  {
+    "username": "admin",
+    "email": "admin@hospitaloptimizer.in",
+    "password": "$2b$10$hashedpasswordhere",
+    "role": "admin",
+    "fullName": "Admin User",
+    "phone": "+91 9876543210",
+    "status": "active",
+    "createdAt": "2026-01-15T10:30:00Z",
+    "lastLogin": "2026-04-23T09:15:00Z"
+  },
+  {
+    "username": "doctor",
+    "email": "doctor@hospitaloptimizer.in",
+    "password": "$2b$10$hashedpasswordhere",
+    "role": "doctor",
+    "fullName": "Dr. Asha Verma",
+    "phone": "+91 9876543211",
+    "specialization": "Cardiology",
+    "licenseNumber": "DL-12345-2020",
+    "status": "active",
+    "createdAt": "2026-02-10T08:00:00Z",
+    "lastLogin": "2026-04-23T08:45:00Z"
+  },
+  {
+    "username": "patient",
+    "email": "patient@hospitaloptimizer.in",
+    "password": "$2b$10$hashedpasswordhere",
+    "role": "patient",
+    "fullName": "John Doe",
+    "phone": "+91 9876543212",
+    "dateOfBirth": "1990-05-15",
+    "gender": "Male",
+    "bloodGroup": "O+",
+    "status": "active",
+    "createdAt": "2026-03-01T14:20:00Z",
+    "lastLogin": "2026-04-22T16:30:00Z"
+  }
+]

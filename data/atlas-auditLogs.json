@@ -1,0 +1,68 @@
+[
+  {
+    "logId": "LOG-2026-001",
+    "adminId": "admin",
+    "adminName": "Admin User",
+    "action": "login",
+    "target": "admin dashboard",
+    "details": "Admin logged in successfully",
+    "ipAddress": "192.168.1.100",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "status": "success",
+    "timestamp": "2026-04-23T09:15:00Z"
+  },
+  {
+    "logId": "LOG-2026-002",
+    "adminId": "admin",
+    "adminName": "Admin User",
+    "action": "view_appointments",
+    "target": "appointments",
+    "details": "Viewed all appointments for the day",
+    "ipAddress": "192.168.1.100",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "status": "success",
+    "timestamp": "2026-04-23T09:20:00Z"
+  },
+  {
+    "logId": "LOG-2026-003",
+    "adminId": "admin",
+    "adminName": "Admin User",
+    "action": "approve_doctor_availability",
+    "target": "doctor/doctor_001",
+    "details": "Approved availability change for Dr. Asha Verma",
+    "changes": {
+      "field": "availability.thursday",
+      "oldValue": { "startTime": "09:00", "endTime": "17:00", "isAvailable": false },
+      "newValue": { "startTime": "09:00", "endTime": "17:00", "isAvailable": true }
+    },
+    "ipAddress": "192.168.1.100",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "status": "success",
+    "timestamp": "2026-04-23T10:30:00Z"
+  },
+  {
+    "logId": "LOG-2026-004",
+    "adminId": "admin",
+    "adminName": "Admin User",
+    "action": "password_reset",
+    "target": "user/patient",
+    "details": "OTP verified and password reset for patient user",
+    "ipAddress": "192.168.1.105",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X)",
+    "status": "success",
+    "timestamp": "2026-04-23T14:05:00Z"
+  },
+  {
+    "logId": "LOG-2026-005",
+    "adminId": "admin",
+    "adminName": "Admin User",
+    "action": "export_report",
+    "target": "reports/daily_operations",
+    "details": "Exported daily operations summary",
+    "fileSize": "1.2 MB",
+    "ipAddress": "192.168.1.100",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
+    "status": "success",
+    "timestamp": "2026-04-23T16:00:00Z"
+  }
+]

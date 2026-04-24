@@ -1,0 +1,45 @@
+<%- include('partials/header', { title: 'About Us' }) %>
+
+<%- include('partials/navbar') %>
+
+<main class="relative z-10">
+	<section class="mx-auto w-full max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
+		<div class="grid gap-6 lg:grid-cols-12">
+			<div class="lg:col-span-7">
+				<p class="text-sm font-semibold uppercase tracking-widest text-care-300">About the platform</p>
+				<h1 class="mt-1 font-display text-4xl font-bold text-white sm:text-5xl">Meaningful scheduling for real hospital pressure</h1>
+				<p class="mt-4 text-lg text-slate-300">
+					<%= site.brand.name %> was built to reduce waiting stress for patients and reduce coordination stress for care teams.
+					Instead of first-come-first-served slots, we prioritize urgency, specialist fit, and practical availability.
+				</p>
+			</div>
+			<div class="lg:col-span-5">
+				<div class="glass-panel rounded-2xl p-5">
+					<h2 class="font-display text-2xl font-semibold text-white">What we improve</h2>
+					<ul class="mt-3 space-y-2 text-slate-200">
+						<li class="flex items-start gap-2"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-care-400"></span>Urgent patients matched faster</li>
+						<li class="flex items-start gap-2"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-care-400"></span>Higher doctor utilization with fewer gaps</li>
+						<li class="flex items-start gap-2"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-care-400"></span>Consistent communication for patients and staff</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+		<div class="grid gap-4 md:grid-cols-3">
+			<% site.hero.trustChips.forEach(function(chip){ %>
+				<article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-5 shadow-panel">
+					<p class="text-sm font-semibold uppercase tracking-wide text-care-300">Trust marker</p>
+					<h3 class="mt-1 font-display text-2xl font-bold text-white"><%= chip %></h3>
+					<p class="mt-2 text-slate-300">Verified controls and continuous monitoring keep care operations resilient.</p>
+				</article>
+			<% }) %>
+		</div>
+	</section>
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<footer class="border-t border-slate-700 bg-slatecore-900/80" id="site-footer">
+	<div class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8">
+		<div class="lg:col-span-6">
+			<a class="font-display text-2xl font-bold text-white" href="/home"><%= site.brand.name %></a>
+			<p class="mt-3 max-w-2xl text-slate-300"><%= site.footer.copy %></p>
+		</div>
+
+		<nav class="lg:col-span-3" aria-label="Quick links">
+			<h3 class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.footer.quickLinksTitle %></h3>
+			<div class="mt-3 space-y-2">
+				<% site.footer.quickLinks.forEach(function(link){ %>
+					<a class="block text-slate-200 transition hover:text-care-300" href="<%= link.href %>"><%= link.label %></a>
+				<% }) %>
+			</div>
+		</nav>
+
+		<div class="lg:col-span-3">
+			<h3 class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.footer.contactTitle %></h3>
+			<div class="mt-3 space-y-2 text-slate-200">
+				<a class="block transition hover:text-care-300" href="mailto:<%= site.footer.email %>"><%= site.footer.email %></a>
+				<a class="block transition hover:text-care-300" href="tel:+911800123456"><%= site.footer.phone %></a>
+				<p><%= site.footer.hours %></p>
+			</div>
+		</div>
+	</div>
+
+	<div class="border-t border-slate-700/70">
+		<div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-sm text-slate-400 sm:px-6 lg:px-8">
+			<span><%= site.brand.copyrightYear %> <%= site.brand.name %></span>
+			<a class="font-semibold text-care-300 hover:text-care-200" href="<%= site.footer.demoLink.href %>"><%= site.footer.demoLink.label %></a>
+		</div>
+	</div>
+</footer>

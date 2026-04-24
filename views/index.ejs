@@ -1,0 +1,270 @@
+<%- include('partials/header', { title: 'Hospital Appointment Optimizer' }) %>
+
+<%
+  const loginRoutes = {
+    patient: '/patient/login',
+    doctor: '/doctor/login',
+    admin: '/admin/login',
+    site: '/site/login',
+  };
+
+  function resolveFieldHref(item, fallback) {
+    if (item && typeof item.loginHref === 'string' && item.loginHref.length) {
+      return item.loginHref;
+    }
+    if (item && typeof item.href === 'string' && item.href.length) {
+      return item.href;
+    }
+    if (item && typeof item.loginRole === 'string' && loginRoutes[item.loginRole]) {
+      return loginRoutes[item.loginRole];
+    }
+    return fallback;
+  }
+
+  const intelligence = site.intelligence || {
+    kicker: 'Operational Intelligence',
+    title: 'Live command center for care flow',
+    copy: 'Track capacity, demand shifts, and triage quality from one shared operations view.',
+    metrics: [
+      { value: '97%', label: 'Predictive slot accuracy', loginRole: 'admin' },
+      { value: '3.2m', label: 'Avg. booking completion', loginRole: 'patient' },
+      { value: '68%', label: 'Less overbooking', loginRole: 'doctor' },
+      { value: '22%', label: 'No-show reduction', loginRole: 'admin' },
+    ],
+    timeline: [
+      { time: '08:20', title: 'Morning surge detected', text: 'Auto-expanded orthopedics and pediatrics capacity.', loginRole: 'admin' },
+      { time: '10:05', title: 'Urgent cardiology routed', text: 'Matched with nearest specialist in 11 minutes.', loginRole: 'doctor' },
+      { time: '12:45', title: 'Queue rebalance applied', text: 'Redistributed routine follow-ups to evening slots.', loginRole: 'admin' },
+    ],
+  };
+
+  const pathways = site.pathways || {
+    kicker: 'Care Pathways',
+    title: 'Purpose-built journeys for every patient profile',
+    copy: 'Different conditions need different scheduling logic. Configure pathways that adapt urgency, specialty, and continuity rules automatically.',
+    tracks: [
+      { name: 'Emergency Assist', tag: 'Critical', detail: 'Immediate triage scoring, rapid escalation, and specialist-first routing.', loginRole: 'doctor' },
+      { name: 'Chronic Follow-up', tag: 'Continuity', detail: 'Consistent doctor assignment and spacing-aware recurring visits.', loginRole: 'patient' },
+      { name: 'Family Care Loop', tag: 'Multi-patient', detail: 'Synchronized bookings for guardians, children, and elder members.', loginRole: 'patient' },
+    ],
+  };
+
+  const testimonials = site.testimonials || {
+    kicker: 'Success Stories',
+    title: 'Trusted by care teams that run at scale',
+    quotes: [
+      {
+        quote: 'We cut front-desk pressure dramatically. The optimizer gives our staff confidence during peak traffic.',
+        author: 'Ritika Menon',
+        role: 'Operations Manager, MetroCare',
+        loginRole: 'admin',
+      },
+      {
+        quote: 'Doctor utilization is finally balanced. We now spend less time firefighting and more time improving service quality.',
+        author: 'Dr. Vikas Rao',
+        role: 'Clinical Lead, Aster Point',
+        loginRole: 'doctor',
+      },
+      {
+        quote: 'Patients notice the difference immediately: fewer delays, faster confirmations, and clearer communication.',
+        author: 'Nitin Sahu',
+        role: 'Patient Experience Head, CityPulse',
+        loginRole: 'patient',
+      },
+    ],
+  };
+
+  const faqs = site.faqs || {
+    kicker: 'FAQ',
+    title: 'What hospital teams usually ask first',
+    items: [
+      {
+        q: 'Can this work with our current doctor roster and shift model?',
+        a: 'Yes. The platform adapts to fixed, rotating, and hybrid availability schedules and supports role-based access for each unit.',
+        loginRole: 'admin',
+      },
+      {
+        q: 'How quickly can we go live?',
+        a: 'Most hospitals start with a pilot in days, then expand department by department with minimal training overhead.',
+        loginRole: 'site',
+      },
+      {
+        q: 'Is patient data protected?',
+        a: 'Data is secured with strict access policies, audit logs, and encryption best practices for operational workflows.',
+        loginRole: 'patient',
+      },
+    ],
+  };
+%>
+
+<%- include('partials/navbar') %>
+
+<main class="relative z-10 home-canvas">
+  <%- include('partials/hero') %>
+  <%- include('partials/banner') %>
+
+  <section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 reveal-on-scroll" id="features">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.features.kicker %></p>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= site.features.title %></h2>
+        <p class="mt-2 max-w-3xl text-slate-300"><%= site.features.copy %></p>
+      </div>
+      <a href="<%= site.features.cta.href %>" class="inline-flex flex-col items-center justify-center rounded-full border border-slate-600 px-5 py-2 font-semibold text-slate-100 transition hover:border-care-300 hover:text-care-300 cta-breath">
+        <span><%= site.features.cta.label %></span>
+        <span class="text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">Premium access</span>
+      </a>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 services-grid">
+      <% if (site.services && site.services.length) { %>
+        <% site.services.forEach(function(item){ %>
+          <a href="<%= resolveFieldHref(item, '/patient/login') %>" class="group block overflow-hidden rounded-2xl border border-slate-700 bg-slate-800/45 shadow-panel transition duration-300 hover:-translate-y-1 hover:border-care-300/40 advanced-card reveal-on-scroll">
+            <div class="relative">
+              <img src="<%= item.image %>" alt="<%= item.title %>" width="480" height="320" loading="lazy" class="h-44 w-full object-cover transition duration-500 group-hover:scale-105">
+              <span class="absolute left-3 top-3 rounded-full bg-care-500 px-3 py-1 text-xs font-bold text-slatecore-900"><%= item.badge || 'Top Rated' %></span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display text-xl font-semibold text-white"><%= item.title %></h3>
+              <p class="mt-1 text-slate-300">Fast triage support, specialist matching, and predictable appointment windows.</p>
+            </div>
+          </a>
+        <% }) %>
+      <% } else { %>
+        <div class="rounded-xl border border-dashed border-slate-600 p-5 text-slate-300">Services will appear here once they are added.</div>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 reveal-on-scroll" id="patients">
+    <div class="grid items-start gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.process.kicker %></p>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= site.process.title %></h2>
+        <p class="mt-3 text-slate-300"><%= site.process.copy %></p>
+        <a class="mt-4 inline-flex rounded-full bg-gradient-to-r from-care-400 to-care-500 px-5 py-2.5 font-bold text-slatecore-900 transition hover:brightness-110 cta-breath" href="<%= site.process.cta.href %>"><%= site.process.cta.label %></a>
+        <div class="mt-5 flex flex-wrap gap-2" aria-label="Process highlights">
+          <% site.process.chips.forEach(function(chip){ %>
+            <a href="/patient/login" class="rounded-full border border-care-300/35 bg-care-400/10 px-3 py-1.5 text-sm font-semibold text-care-300 transition hover:border-care-300 hover:bg-care-400/20 process-chip"><%= chip %></a>
+          <% }) %>
+        </div>
+      </div>
+
+      <div class="grid gap-3 lg:col-span-7 steps-grid-animated" id="doctors">
+        <% site.process.steps.forEach(function(step){ %>
+          <a href="<%= resolveFieldHref(step, '/patient/login') %>" class="block rounded-xl border border-slate-700 bg-slate-800/45 p-4 shadow-panel advanced-card reveal-on-scroll">
+            <span class="text-sm font-bold uppercase tracking-wider text-pulse-400">Step <%= step.number %></span>
+            <h3 class="mt-1 font-display text-xl font-semibold text-white"><%= step.title %></h3>
+            <p class="mt-1 text-slate-300"><%= step.text %></p>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 pb-12 pt-6 sm:px-6 lg:px-8 reveal-on-scroll" id="pricing">
+    <div class="rounded-2xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel sm:p-8 advanced-card">
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.pricing.kicker %></p>
+      <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= site.pricing.title %></h2>
+      <p class="mt-3 max-w-3xl text-slate-300"><%= site.pricing.copy %></p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <% site.pricing.plans.forEach(function(plan){ %>
+          <% const planLabel = typeof plan === 'string' ? plan : plan.label; %>
+          <a href="<%= resolveFieldHref(plan, '/site/login') %>" class="rounded-full border border-slate-600 bg-slate-900/40 px-3 py-1.5 text-sm font-semibold text-slate-100 transition hover:border-care-300 hover:text-care-300 pricing-chip"><%= planLabel %></a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-8 reveal-on-scroll" id="intelligence">
+    <div class="rounded-3xl border border-slate-700/80 bg-slate-900/55 p-6 shadow-panel sm:p-8 advanced-card intelligence-shell">
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= intelligence.kicker %></p>
+          <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= intelligence.title %></h2>
+          <p class="mt-3 text-slate-300"><%= intelligence.copy %></p>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2 lg:col-span-4">
+          <% intelligence.metrics.forEach(function(metric){ %>
+            <a href="<%= resolveFieldHref(metric, '/admin/login') %>" class="block rounded-xl border border-slate-600/80 bg-slate-800/70 p-4 metric-tile">
+              <strong class="block font-display text-3xl leading-none text-care-300"><%= metric.value %></strong>
+              <span class="mt-2 block text-sm text-slate-300"><%= metric.label %></span>
+            </a>
+          <% }) %>
+        </div>
+
+        <div class="lg:col-span-3">
+          <div class="space-y-3 rounded-xl border border-slate-600/80 bg-slate-800/55 p-4 timeline-panel">
+            <% intelligence.timeline.forEach(function(event){ %>
+              <a href="<%= resolveFieldHref(event, '/admin/login') %>" class="block timeline-item rounded-lg p-2 transition hover:bg-slate-700/40">
+                <span class="timeline-time"><%= event.time %></span>
+                <h3 class="font-semibold text-white"><%= event.title %></h3>
+                <p class="text-sm text-slate-300"><%= event.text %></p>
+              </a>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8 reveal-on-scroll" id="pathways">
+    <div class="mb-6">
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= pathways.kicker %></p>
+      <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= pathways.title %></h2>
+      <p class="mt-3 max-w-3xl text-slate-300"><%= pathways.copy %></p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-3 pathway-grid">
+      <% pathways.tracks.forEach(function(track){ %>
+        <a href="<%= resolveFieldHref(track, '/patient/login') %>" class="block rounded-2xl border border-slate-700 bg-slate-800/45 p-5 shadow-panel advanced-card pathway-card">
+          <span class="inline-flex rounded-full border border-care-300/35 bg-care-300/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-care-300"><%= track.tag %></span>
+          <h3 class="mt-3 font-display text-2xl font-semibold text-white"><%= track.name %></h3>
+          <p class="mt-2 text-slate-300"><%= track.detail %></p>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8 reveal-on-scroll" id="stories">
+    <div class="rounded-3xl border border-slate-700/80 bg-slate-900/50 p-6 shadow-panel sm:p-8 advanced-card">
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= testimonials.kicker %></p>
+      <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= testimonials.title %></h2>
+
+      <div class="mt-6 grid gap-4 lg:grid-cols-3 testimonial-grid">
+        <% testimonials.quotes.forEach(function(item){ %>
+          <a href="<%= resolveFieldHref(item, '/site/login') %>" class="block rounded-xl border border-slate-600/80 bg-slate-800/65 p-4 quote-card">
+            <p class="text-slate-100">"<%= item.quote %>"</p>
+            <p class="mt-4 font-semibold text-care-300"><%= item.author %></p>
+            <p class="text-sm text-slate-400"><%= item.role %></p>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 reveal-on-scroll" id="faq">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= faqs.kicker %></p>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= faqs.title %></h2>
+      </div>
+
+      <div class="space-y-3 lg:col-span-8 faq-list-animated">
+        <% faqs.items.forEach(function(item){ %>
+          <a href="<%= resolveFieldHref(item, '/site/login') %>" class="block rounded-xl border border-slate-700 bg-slate-800/45 p-4 faq-item">
+            <h3 class="pr-8 text-lg font-semibold text-white"><%= item.q %></h3>
+            <p class="mt-3 text-slate-300"><%= item.a %></p>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+{
+  "brand": {
+    "name": "Hospital Appointment Optimizer",
+    "tagline": "Optimizing doctor availability with AI",
+    "copyrightYear": 2026
+  },
+  "nav": {
+    "links": [
+      { "label": "Features", "href": "/home#features" },
+      { "label": "For Patients", "href": "/patient/login" },
+      { "label": "For Doctors", "href": "/doctor/login" },
+      { "label": "Pricing", "href": "/home#pricing" }
+    ],
+    "login": { "label": "Admin Login", "href": "/admin/login" },
+    "cta": { "label": "Get started", "href": "/site/login" }
+  },
+  "hero": {
+    "kicker": "AI-Powered Hospital Flow",
+    "title": "Hospital Appointment Optimizer",
+    "copy": "Deliver premium patient access with intelligent slot matching, urgency-first triage, and dependable care coordination across every department.",
+    "actions": [
+      { "label": "Get started - it's free", "href": "/service", "type": "brand" },
+      { "label": "Explore features", "href": "/about", "type": "ghost" }
+    ],
+    "bullets": [
+      "AI-assisted scheduling with urgent case priority",
+      "Separate experiences for patients and doctors",
+      "Real-time slot availability and notifications",
+      "Admin dashboard with audit logs"
+    ],
+    "trustChips": ["30+ Partner Clinics", "99.9% Uptime", "Secure Patient Data"],
+    "scheduleCard": {
+      "eyebrow": "Next available",
+      "doctor": "Dr. Asha Verma",
+      "hospital": "Cardiology • CityCare Hospital",
+      "date": "Mon, 10 Nov • 11:00",
+      "times": ["10:30", "11:00", "11:30", "12:00", "12:30", "13:00"],
+      "cta": { "label": "Book now", "href": "/service" }
+    }
+  },
+  "banner": {
+    "kicker": "Live Care Operations",
+    "title": "Cut waiting time and route critical patients first",
+    "text": "Coordinate doctors, rooms, and patient urgency in one real-time control layer that keeps care quality high during peak hours.",
+    "stats": [
+      { "value": "42%", "label": "Faster slot confirmation" },
+      { "value": "24/7", "label": "Automated scheduling" },
+      { "value": "15 min", "label": "Average urgent match" }
+    ],
+    "cta": { "label": "Start free", "href": "/service" }
+  },
+  "features": {
+    "kicker": "Smart Access To Care",
+    "title": "Popular Departments",
+    "copy": "Explore high-demand specialties with fast triage, dependable specialists, and optimized appointment windows.",
+    "cta": { "label": "Browse all services", "href": "/service" }
+  },
+  "services": [
+    { "title": "Cardiology", "image": "/images/cardiology.jpg", "badge": "Top Rated" },
+    { "title": "Neurology", "image": "/images/neurology.jpg", "badge": "Fast Access" },
+    { "title": "Orthopedics", "image": "/images/Ortho.jpg", "badge": "Expert Team" },
+    { "title": "Pediatrics", "image": "/images/pediatrics.jpg", "badge": "Family Choice" },
+    { "title": "Dentistry", "image": "/images/Dentist.jpg", "badge": "24/7 Care" },
+    { "title": "Dermatology", "image": "/images/Dermatologist.jpg", "badge": "Skin Experts" },
+    { "title": "Ophthalmology", "image": "/images/Opthalmologist.jpg", "badge": "Vision Focus" }
+  ],
+  "process": {
+    "kicker": "How It Works",
+    "title": "Book in minutes, not days",
+    "copy": "Our optimizer prioritizes urgency, doctor availability, and travel constraints to produce practical appointment suggestions for each patient.",
+    "cta": { "label": "Talk to care coordinator", "href": "/contact" },
+    "chips": ["2-min symptom intake", "Smart doctor matching", "Auto reminders"],
+    "steps": [
+      {
+        "number": "01",
+        "title": "Share your symptoms",
+        "text": "Submit condition details and preferred timing in one form."
+      },
+      {
+        "number": "02",
+        "title": "Get optimized slots",
+        "text": "See the best doctor-time combinations ranked by fit."
+      },
+      {
+        "number": "03",
+        "title": "Confirm instantly",
+        "text": "Lock your appointment and receive reminders automatically."
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "Pricing",
+    "title": "Simple plans for every hospital size",
+    "copy": "Start with a lightweight setup, then scale to enterprise-grade scheduling and operational control when your network grows.",
+    "plans": [
+      "Starter - Free trial",
+      "Growth - Custom monthly",
+      "Enterprise - Dedicated deployment"
+    ]
+  },
+  "footer": {
+    "copy": "Built for hospitals that need smarter scheduling, better patient flow, and dependable care access.",
+    "quickLinksTitle": "Quick Links",
+    "quickLinks": [
+      { "label": "Features", "href": "/home#features" },
+      { "label": "Patients", "href": "/patient/login" },
+      { "label": "Doctors", "href": "/doctor/login" },
+      { "label": "Pricing", "href": "/home#pricing" }
+    ],
+    "contactTitle": "Contact",
+    "email": "care@hospitaloptimizer.in",
+    "phone": "+91 1800 123 456",
+    "hours": "Mon-Sat, 8:00 AM - 8:00 PM",
+    "demoLink": { "label": "Request a live demo", "href": "/contact" }
+  },
+  "admin": {
+    "welcome": "Operations control center",
+    "title": "Admin dashboard",
+    "description": "Monitor appointment demand, review doctor coverage, and keep the scheduling workflow running smoothly.",
+    "stats": [
+      { "label": "Pending appointments", "value": "128", "note": "+12 today" },
+      { "label": "Doctors on shift", "value": "34", "note": "6 departments active" },
+      { "label": "Urgent cases routed", "value": "19", "note": "Average 11 min" },
+      { "label": "System uptime", "value": "99.9%", "note": "Last 30 days" }
+    ],
+    "activity": [
+      {
+        "time": "08:15",
+        "title": "Pediatrics queue balanced",
+        "detail": "4 slots released after a doctor reschedule."
+      },
+      {
+        "time": "09:40",
+        "title": "Urgent cardiology case matched",
+        "detail": "Patient routed to Dr. Asha Verma in 12 minutes."
+      },
+      {
+        "time": "11:05",
+        "title": "Reminder burst delivered",
+        "detail": "Automated confirmations sent to 67 patients."
+      }
+    ],
+    "actions": [
+      "Review scheduling alerts",
+      "Approve doctor availability changes",
+      "Export daily operations summary"
+    ]
+  }
+}

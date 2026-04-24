@@ -1,0 +1,108 @@
+<%- include('../partials/header', { title: pageTitle, bodyClass: 'auth-screen' }) %>
+
+<main class="relative z-10 mx-auto grid min-h-screen w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:px-8">
+  <section class="lg:col-span-7">
+    <p class="text-sm font-semibold uppercase tracking-widest text-care-300">Get started</p>
+    <h1 class="mt-1 font-display text-5xl font-bold text-white sm:text-6xl">Welcome back to smarter care flow</h1>
+    <p class="mt-4 max-w-2xl text-lg text-slate-300">Use one login page for patients, doctors, and admins. Pick your role from the dropdown and continue to your workspace.</p>
+    <div class="mt-6 grid gap-3 sm:grid-cols-3">
+      <article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-4 shadow-panel">
+        <p class="text-sm uppercase tracking-wide text-care-300">Patient</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-white">Manage appointments</h3>
+      </article>
+      <article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-4 shadow-panel">
+        <p class="text-sm uppercase tracking-wide text-care-300">Doctor</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-white">Track caseload</h3>
+      </article>
+      <article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-4 shadow-panel">
+        <p class="text-sm uppercase tracking-wide text-care-300">Admin</p>
+        <h3 class="mt-1 font-display text-xl font-semibold text-white">Run operations</h3>
+      </article>
+    </div>
+  </section>
+
+  <section class="lg:col-span-5">
+    <div class="rounded-3xl border border-slate-700 bg-slate-800/50 p-6 shadow-panel sm:p-8">
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300">Secure sign in</p>
+      <h2 class="mt-1 font-display text-3xl font-semibold text-white">Enter your workspace</h2>
+      <p class="mt-1 text-slate-300">Select a role from the dropdown and log in with your credentials.</p>
+
+      <% if (errorMessage) { %>
+        <div class="mt-4 rounded-xl border border-pulse-400/60 bg-pulse-500/10 px-4 py-3 text-sm font-semibold text-pulse-400" role="alert"><%= errorMessage %></div>
+      <% } %>
+
+      <form action="/site/login" method="POST" class="mt-5 space-y-4">
+        <label class="block">
+          <span class="mb-1 block text-sm font-semibold text-slate-200">Role</span>
+          <select id="role" name="role" required class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300">
+            <option value="patient" <%= formData.role === 'patient' ? 'selected' : '' %>>Patient</option>
+            <option value="doctor" <%= formData.role === 'doctor' ? 'selected' : '' %>>Doctor</option>
+            <option value="admin" <%= formData.role === 'admin' ? 'selected' : '' %>>Admin</option>
+          </select>
+        </label>
+
+        <label id="specialization-field" class="block <%= formData.role === 'doctor' ? '' : 'hidden' %>">
+          <span class="mb-1 block text-sm font-semibold text-slate-200">Doctor Specialization</span>
+          <select id="specialization" name="specialization" class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300">
+            <option value="">Select specialization</option>
+            <% specializations.forEach(function(item){ %>
+              <option value="<%= item %>" <%= formData.specialization === item ? 'selected' : '' %>><%= item %></option>
+            <% }) %>
+          </select>
+        </label>
+
+        <label class="block">
+          <span class="mb-1 block text-sm font-semibold text-slate-200">Username</span>
+          <input type="text" name="username" value="<%= formData.username %>" autocomplete="username" required class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300">
+        </label>
+
+        <label class="block">
+          <span class="mb-1 block text-sm font-semibold text-slate-200">Password</span>
+          <input type="password" name="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300">
+        </label>
+
+        <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-care-400 to-care-500 px-5 py-3 font-bold text-slatecore-900 transition hover:brightness-110">Continue</button>
+      </form>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <a id="forgot-password-link" href="/forgot-password/<%= formData.role %>" class="font-semibold text-care-300 hover:text-care-200">Forgot password? Send an OTP</a>
+        <span class="text-slate-400">This demo resets the local in-memory password for the selected role.</span>
+      </div>
+
+      <p class="mt-4 text-xs text-slate-400">Local credentials are role-based and can be changed through OTP reset.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var roleSelect = document.getElementById("role");
+    var specializationField = document.getElementById("specialization-field");
+    var specializationSelect = document.getElementById("specialization");
+    var forgotPasswordLink = document.getElementById("forgot-password-link");
+
+    if (!roleSelect || !specializationField || !specializationSelect) {
+      return;
+    }
+
+    function syncSpecializationVisibility() {
+      var isDoctor = roleSelect.value === "doctor";
+      specializationField.classList.toggle("hidden", !isDoctor);
+      specializationSelect.required = isDoctor;
+
+      if (forgotPasswordLink) {
+        forgotPasswordLink.href = "/forgot-password/" + roleSelect.value;
+      }
+
+      if (!isDoctor) {
+        specializationSelect.value = "";
+      }
+    }
+
+    roleSelect.addEventListener("change", syncSpecializationVisibility);
+    syncSpecializationVisibility();
+  })();
+</script>
+
+</body>
+</html>

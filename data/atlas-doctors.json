@@ -1,0 +1,60 @@
+[
+  {
+    "userId": "doctor_001",
+    "username": "dr_asha_verma",
+    "fullName": "Dr. Asha Verma",
+    "email": "asha.verma@hospitaloptimizer.in",
+    "phone": "+91 9876543211",
+    "specialization": "Cardiology",
+    "qualifications": "MBBS, MD (Cardiology)",
+    "licenseNumber": "DL-12345-2020",
+    "hospital": "CityCare Hospital",
+    "department": "Cardiology",
+    "experience": 12,
+    "consultationFee": 500,
+    "availability": {
+      "monday": { "startTime": "09:00", "endTime": "17:00", "isAvailable": true },
+      "tuesday": { "startTime": "09:00", "endTime": "17:00", "isAvailable": true },
+      "wednesday": { "startTime": "09:00", "endTime": "17:00", "isAvailable": true },
+      "thursday": { "startTime": "09:00", "endTime": "17:00", "isAvailable": false },
+      "friday": { "startTime": "09:00", "endTime": "17:00", "isAvailable": true },
+      "saturday": { "startTime": "09:00", "endTime": "13:00", "isAvailable": true },
+      "sunday": { "isAvailable": false }
+    },
+    "bio": "Experienced cardiologist with expertise in interventional cardiology",
+    "rating": 4.8,
+    "totalReviews": 52,
+    "status": "active",
+    "createdAt": "2026-02-10T08:00:00Z",
+    "updatedAt": "2026-04-21T15:20:00Z"
+  },
+  {
+    "userId": "doctor_002",
+    "username": "dr_rajesh_sharma",
+    "fullName": "Dr. Rajesh Sharma",
+    "email": "rajesh.sharma@hospitaloptimizer.in",
+    "phone": "+91 9876543216",
+    "specialization": "Neurology",
+    "qualifications": "MBBS, MD (Neurology), DM (Neurology)",
+    "licenseNumber": "DL-23456-2019",
+    "hospital": "Max Hospital",
+    "department": "Neurology",
+    "experience": 18,
+    "consultationFee": 600,
+    "availability": {
+      "monday": { "startTime": "10:00", "endTime": "18:00", "isAvailable": true },
+      "tuesday": { "startTime": "10:00", "endTime": "18:00", "isAvailable": true },
+      "wednesday": { "startTime": "10:00", "endTime": "18:00", "isAvailable": true },
+      "thursday": { "startTime": "10:00", "endTime": "18:00", "isAvailable": true },
+      "friday": { "startTime": "10:00", "endTime": "18:00", "isAvailable": true },
+      "saturday": { "isAvailable": false },
+      "sunday": { "isAvailable": false }
+    },
+    "bio": "Specialist in stroke management and movement disorders",
+    "rating": 4.9,
+    "totalReviews": 78,
+    "status": "active",
+    "createdAt": "2026-01-05T10:00:00Z",
+    "updatedAt": "2026-04-23T08:30:00Z"
+  }
+]

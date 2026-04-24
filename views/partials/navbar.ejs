@@ -1,0 +1,24 @@
+<nav id="site-nav" class="sticky top-0 z-40 border-b border-slate-700/70 bg-slatecore-900/90 backdrop-blur advanced-nav nav-flow">
+    <div class="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-6">
+            <a class="group inline-flex items-center gap-3" href="/home" aria-label="Go to homepage">
+                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-care-400 to-care-500 text-lg font-bold text-slatecore-900 shadow-lg shadow-care-500/25 medical-badge">+</span>
+                <span class="leading-tight">
+                    <span class="block font-display text-lg font-semibold text-white"><%= site.brand.name %></span>
+                    <span class="block text-sm text-slate-300"><%= site.brand.tagline %></span>
+                </span>
+            </a>
+
+            <div class="ml-auto flex items-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-800/40 px-3 py-2 text-sm sm:text-base nav-surface">
+                <% site.nav.links.forEach(function(link){ %>
+                    <a class="rounded-full px-4 py-1.5 text-slate-200 transition hover:bg-slate-700/80 hover:text-white nav-glow-link" href="<%= link.href %>"><%= link.label %></a>
+                <% }) %>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a class="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-care-400 hover:text-care-300" href="<%= site.nav.login.href %>"><%= site.nav.login.label %></a>
+                <a class="rounded-full bg-gradient-to-r from-care-400 to-care-500 px-5 py-2 text-sm font-bold text-slatecore-900 transition hover:brightness-110 cta-breath" href="<%= site.nav.cta.href %>"><%= site.nav.cta.label %></a>
+            </div>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,54 @@
+[
+  {
+    "appointmentId": "APT-2026-001",
+    "patientId": "patient_001",
+    "doctorId": "doctor_001",
+    "patientName": "John Doe",
+    "doctorName": "Dr. Asha Verma",
+    "specialization": "Cardiology",
+    "hospital": "CityCare Hospital",
+    "appointmentDate": "2026-04-25",
+    "appointmentTime": "11:00",
+    "duration": 30,
+    "status": "confirmed",
+    "urgency": "normal",
+    "reason": "Follow-up for heart checkup",
+    "notes": "Routine check-up",
+    "consultationFee": 500,
+    "paymentStatus": "pending",
+    "reminder": {
+      "emailSent": true,
+      "smsSent": true,
+      "sentAt": "2026-04-23T14:30:00Z"
+    },
+    "createdAt": "2026-04-20T10:15:00Z",
+    "updatedAt": "2026-04-23T14:30:00Z",
+    "cancelledAt": null
+  },
+  {
+    "appointmentId": "APT-2026-002",
+    "patientId": "patient_002",
+    "doctorId": "doctor_002",
+    "patientName": "Sarah Johnson",
+    "doctorName": "Dr. Rajesh Sharma",
+    "specialization": "Neurology",
+    "hospital": "Max Hospital",
+    "appointmentDate": "2026-04-26",
+    "appointmentTime": "14:30",
+    "duration": 30,
+    "status": "pending",
+    "urgency": "high",
+    "reason": "Severe headaches and dizziness",
+    "notes": "Urgent consultation needed",
+    "consultationFee": 600,
+    "paymentStatus": "pending",
+    "reminder": {
+      "emailSent": false,
+      "smsSent": false,
+      "sentAt": null
+    },
+    "createdAt": "2026-04-22T16:45:00Z",
+    "updatedAt": "2026-04-22T16:45:00Z",
+    "cancelledAt": null
+  }
+]

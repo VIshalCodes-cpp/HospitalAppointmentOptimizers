@@ -1,0 +1,59 @@
+[
+  {
+    "userId": "patient_001",
+    "username": "patient",
+    "fullName": "John Doe",
+    "email": "patient@hospitaloptimizer.in",
+    "phone": "+91 9876543212",
+    "dateOfBirth": "1990-05-15",
+    "gender": "Male",
+    "bloodGroup": "O+",
+    "address": "123 Main Street, Delhi, India",
+    "emergencyContact": {
+      "name": "Jane Doe",
+      "relationship": "Spouse",
+      "phone": "+91 9876543213"
+    },
+    "medicalHistory": [
+      {
+        "condition": "Hypertension",
+        "diagnosedDate": "2020-08-10",
+        "status": "Ongoing"
+      },
+      {
+        "condition": "Diabetes Type 2",
+        "diagnosedDate": "2019-03-15",
+        "status": "Controlled"
+      }
+    ],
+    "allergies": ["Penicillin", "Shellfish"],
+    "insuranceProvider": "Apollo Insurance",
+    "insurancePolicyNumber": "POL-2024-98765",
+    "preferredHospital": "CityCare Hospital",
+    "createdAt": "2026-03-01T14:20:00Z",
+    "updatedAt": "2026-04-20T11:30:00Z"
+  },
+  {
+    "userId": "patient_002",
+    "username": "another_patient",
+    "fullName": "Sarah Johnson",
+    "email": "sarah@example.com",
+    "phone": "+91 9876543214",
+    "dateOfBirth": "1988-12-22",
+    "gender": "Female",
+    "bloodGroup": "B-",
+    "address": "456 Oak Avenue, Mumbai, India",
+    "emergencyContact": {
+      "name": "Mike Johnson",
+      "relationship": "Brother",
+      "phone": "+91 9876543215"
+    },
+    "medicalHistory": [],
+    "allergies": [],
+    "insuranceProvider": "Max Healthcare",
+    "insurancePolicyNumber": "POL-2024-54321",
+    "preferredHospital": "Max Hospital",
+    "createdAt": "2026-04-10T10:00:00Z",
+    "updatedAt": "2026-04-23T09:00:00Z"
+  }
+]

@@ -1,0 +1,53 @@
+<%- include('partials/header', { title: 'Contact' }) %>
+
+<%- include('partials/navbar') %>
+
+<main class="relative z-10">
+	<section class="mx-auto w-full max-w-7xl px-4 pb-12 pt-10 sm:px-6 lg:px-8">
+		<div class="grid gap-6 lg:grid-cols-12">
+			<div class="lg:col-span-5">
+				<p class="text-sm font-semibold uppercase tracking-widest text-care-300">Contact care team</p>
+				<h1 class="mt-1 font-display text-4xl font-bold text-white sm:text-5xl">Let us optimize your hospital flow</h1>
+				<p class="mt-4 text-lg text-slate-300">Share your hospital size, departments, and current wait-time challenges. Our team will prepare a practical rollout plan.</p>
+				<div class="mt-6 space-y-3 rounded-2xl border border-slate-700 bg-slate-800/45 p-5 shadow-panel">
+					<p class="text-slate-100"><strong>Email:</strong> <a href="mailto:<%= site.footer.email %>" class="text-care-300 hover:underline"><%= site.footer.email %></a></p>
+					<p class="text-slate-100"><strong>Phone:</strong> <a href="tel:+911800123456" class="text-care-300 hover:underline"><%= site.footer.phone %></a></p>
+					<p class="text-slate-100"><strong>Hours:</strong> <%= site.footer.hours %></p>
+				</div>
+			</div>
+
+			<div class="lg:col-span-7">
+				<form class="rounded-2xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel sm:p-8" action="#" method="POST">
+					<h2 class="font-display text-2xl font-semibold text-white">Request a live demo</h2>
+					<p class="mt-1 text-slate-300">This demo form is UI-ready. Hook it to your backend when you are ready.</p>
+
+					<div class="mt-5 grid gap-4 sm:grid-cols-2">
+						<label class="block">
+							<span class="mb-1 block text-sm font-semibold text-slate-200">Full name</span>
+							<input type="text" class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300" placeholder="Dr. Meera Nair">
+						</label>
+						<label class="block">
+							<span class="mb-1 block text-sm font-semibold text-slate-200">Work email</span>
+							<input type="email" class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300" placeholder="ops@citycare.in">
+						</label>
+						<label class="block sm:col-span-2">
+							<span class="mb-1 block text-sm font-semibold text-slate-200">Hospital name</span>
+							<input type="text" class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300" placeholder="CityCare Hospital">
+						</label>
+						<label class="block sm:col-span-2">
+							<span class="mb-1 block text-sm font-semibold text-slate-200">Current scheduling pain points</span>
+							<textarea rows="4" class="w-full rounded-xl border border-slate-600 bg-slate-900/70 px-3 py-2.5 text-slate-100 outline-none transition focus:border-care-300" placeholder="Peak-hour bottlenecks, no-show rates, low slot utilization..."></textarea>
+						</label>
+					</div>
+
+					<button type="button" class="mt-5 rounded-full bg-gradient-to-r from-care-400 to-care-500 px-5 py-2.5 font-bold text-slatecore-900 transition hover:brightness-110">Send request</button>
+				</form>
+			</div>
+		</div>
+	</section>
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

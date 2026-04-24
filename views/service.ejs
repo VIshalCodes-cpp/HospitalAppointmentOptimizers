@@ -1,0 +1,50 @@
+<%- include('partials/header', { title: site.features.title }) %>
+
+<%- include('partials/navbar') %>
+
+<main class="relative z-10">
+  <section class="mx-auto w-full max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
+    <div class="rounded-3xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel sm:p-8">
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.features.kicker %></p>
+      <h1 class="mt-1 font-display text-3xl font-bold text-white sm:text-4xl"><%= site.features.title %></h1>
+      <p class="mt-2 max-w-3xl text-slate-300"><%= site.features.copy %></p>
+      <a href="/contact" class="mt-4 inline-flex rounded-full border border-care-300 px-5 py-2.5 font-semibold text-care-300 transition hover:bg-care-300 hover:text-slatecore-900">Talk to specialist desk</a>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8" aria-label="Department list">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <% site.services.forEach(function(item){ %>
+        <article class="group overflow-hidden rounded-2xl border border-slate-700 bg-slate-800/45 shadow-panel transition duration-300 hover:-translate-y-1 hover:border-care-300/50">
+          <div class="relative">
+            <img src="<%= item.image %>" alt="<%= item.title %>" width="480" height="320" loading="lazy" class="h-48 w-full object-cover transition duration-500 group-hover:scale-105">
+            <span class="absolute left-3 top-3 rounded-full bg-pulse-400 px-3 py-1 text-xs font-bold text-slatecore-900"><%= item.badge || 'Top Rated' %></span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-display text-xl font-semibold text-white"><%= item.title %></h3>
+            <p class="mt-1 text-slate-300">Fast triage support, specialist matching, and predictable appointment windows.</p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8" id="patients">
+    <div class="rounded-2xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel sm:p-8">
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300"><%= site.process.kicker %></p>
+      <h2 class="mt-1 font-display text-3xl font-bold text-white"><%= site.process.title %></h2>
+      <p class="mt-2 max-w-3xl text-slate-300"><%= site.process.copy %></p>
+      <div class="mt-4 flex flex-wrap gap-2" aria-label="Process highlights">
+        <% site.process.chips.forEach(function(chip){ %>
+          <span class="rounded-full border border-slate-600 bg-slate-900/40 px-3 py-1.5 text-sm font-semibold text-slate-100"><%= chip %></span>
+        <% }) %>
+      </div>
+      <a class="mt-5 inline-flex rounded-full bg-gradient-to-r from-care-400 to-care-500 px-5 py-2.5 font-bold text-slatecore-900 transition hover:brightness-110" href="<%= site.process.cta.href %>"><%= site.process.cta.label %></a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+
+</body>
+</html>

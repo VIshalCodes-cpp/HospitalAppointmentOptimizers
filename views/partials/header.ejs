@@ -1,0 +1,77 @@
+<% const pageTitle = typeof title === "string" ? title : site.brand.name; %>
+<% const resolvedBodyClass = typeof bodyClass === "string" ? bodyClass : ""; %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title><%= pageTitle %> | <%= site.brand.name %></title>
+	<meta name="description" content="Hospital Appointment Optimizer helps hospitals reduce waiting time with intelligent scheduling and operational visibility.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+	<script src="/js/tailwind-config.js"></script>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		document.documentElement.classList.add("js");
+
+		document.addEventListener("DOMContentLoaded", function () {
+			var progressBar = document.getElementById("scroll-progress");
+			var scrollItems = document.querySelectorAll(".reveal-on-scroll");
+
+			function handleScrollProgress() {
+				var scrollTop = window.scrollY || document.documentElement.scrollTop;
+				var scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+				var progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+				if (progressBar) {
+					progressBar.style.width = progress + "%";
+				}
+			}
+
+			if (scrollItems.length > 0) {
+				var observer = new IntersectionObserver(
+					function (entries, obs) {
+						entries.forEach(function (entry) {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("is-visible");
+								obs.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.2 }
+				);
+
+				scrollItems.forEach(function (item) {
+					observer.observe(item);
+				});
+			}
+
+			handleScrollProgress();
+			window.addEventListener("scroll", handleScrollProgress, { passive: true });
+		});
+	</script>
+	<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="site-shell design-v2 force-motion bg-slatecore-900 text-slate-100 font-body <%= resolvedBodyClass %>">
+	<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+	<div class="ambient-layer" aria-hidden="true">
+		<div class="ambient-orb ambient-orb-a"></div>
+		<div class="ambient-orb ambient-orb-b"></div>
+		<div class="ambient-orb ambient-orb-c"></div>
+		<div class="ambient-mesh"></div>
+		<div class="ambient-rays"></div>
+		<div class="ambient-noise"></div>
+		<div class="medical-stream">
+			<span class="med-cross med-cross-1">+</span>
+			<span class="med-cross med-cross-2">+</span>
+			<span class="med-cross med-cross-3">+</span>
+			<span class="med-cross med-cross-4">+</span>
+			<span class="med-cross med-cross-5">+</span>
+			<span class="med-cross med-cross-6">+</span>
+		</div>
+		<svg class="ecg-ribbon" viewBox="0 0 1200 80" preserveAspectRatio="none" role="presentation" focusable="false">
+			<path class="ecg-path-glow" d="M0,52 L150,52 L210,52 L245,30 L270,66 L305,18 L340,52 L500,52 L560,52 L595,34 L620,64 L655,20 L690,52 L850,52 L910,52 L945,30 L970,66 L1005,22 L1040,52 L1200,52" />
+			<path class="ecg-path" d="M0,52 L150,52 L210,52 L245,30 L270,66 L305,18 L340,52 L500,52 L560,52 L595,34 L620,64 L655,20 L690,52 L850,52 L910,52 L945,30 L970,66 L1005,22 L1040,52 L1200,52" />
+		</svg>
+	</div>

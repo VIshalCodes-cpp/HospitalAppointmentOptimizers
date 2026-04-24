@@ -1,0 +1,79 @@
+[
+  {
+    "deptId": "DEPT-001",
+    "title": "Cardiology",
+    "image": "/images/cardiology.jpg",
+    "badge": "Top Rated",
+    "description": "Expert cardiac care for heart and vascular conditions",
+    "availableDoctors": 5,
+    "avgWaitTime": "15 mins",
+    "totalAppointments": 342,
+    "rating": 4.7
+  },
+  {
+    "deptId": "DEPT-002",
+    "title": "Neurology",
+    "image": "/images/neurology.jpg",
+    "badge": "Fast Access",
+    "description": "Specialized care for nervous system disorders",
+    "availableDoctors": 4,
+    "avgWaitTime": "10 mins",
+    "totalAppointments": 298,
+    "rating": 4.9
+  },
+  {
+    "deptId": "DEPT-003",
+    "title": "Orthopedics",
+    "image": "/images/Ortho.jpg",
+    "badge": "Expert Team",
+    "description": "Bone and joint specialists",
+    "availableDoctors": 6,
+    "avgWaitTime": "20 mins",
+    "totalAppointments": 456,
+    "rating": 4.6
+  },
+  {
+    "deptId": "DEPT-004",
+    "title": "Pediatrics",
+    "image": "/images/pediatrics.jpg",
+    "badge": "Family Choice",
+    "description": "Compassionate care for children",
+    "availableDoctors": 7,
+    "avgWaitTime": "12 mins",
+    "totalAppointments": 567,
+    "rating": 4.8
+  },
+  {
+    "deptId": "DEPT-005",
+    "title": "Dentistry",
+    "image": "/images/Dentist.jpg",
+    "badge": "24/7 Care",
+    "description": "Comprehensive dental health services",
+    "availableDoctors": 8,
+    "avgWaitTime": "8 mins",
+    "totalAppointments": 789,
+    "rating": 4.7
+  },
+  {
+    "deptId": "DEPT-006",
+    "title": "Dermatology",
+    "image": "/images/Dermatologist.jpg",
+    "badge": "Skin Experts",
+    "description": "Skin, hair, and cosmetic treatments",
+    "availableDoctors": 5,
+    "avgWaitTime": "18 mins",
+    "totalAppointments": 234,
+    "rating": 4.8
+  },
+  {
+    "deptId": "DEPT-007",
+    "title": "Ophthalmology",
+    "image": "/images/Opthalmologist.jpg",
+    "badge": "Vision Focus",
+    "description": "Eye care and vision correction",
+    "availableDoctors": 4,
+    "avgWaitTime": "14 mins",
+    "totalAppointments": 312,
+    "rating": 4.7
+  }
+]

@@ -1,0 +1,281 @@
+<%- include('../partials/header', { title: pageTitle, bodyClass: 'admin-screen' }) %>
+
+<header class="relative z-20 border-b border-slate-700 bg-slatecore-900/90 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-widest text-care-300">Patient workspace</p>
+      <h1 class="font-display text-3xl font-bold text-white">Patient Dashboard</h1>
+    </div>
+    <form action="/patient/logout" method="POST">
+      <button type="submit" class="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-care-300 hover:text-care-300">Logout</button>
+    </form>
+  </div>
+</header>
+
+<main class="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+  <section class="rounded-3xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel advanced-card reveal-on-scroll">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-7">
+        <p class="text-sm font-semibold uppercase tracking-widest text-care-300">Care plan overview</p>
+        <h2 class="mt-1 font-display text-3xl font-bold text-white">Personal care workspace</h2>
+        <p class="mt-2 max-w-3xl text-slate-300">Track your medical record, next regular check-up, and the current best specialist match in one premium dashboard.</p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="rounded-full border border-care-300/35 bg-care-400/10 px-3 py-1.5 text-sm font-semibold text-care-300">Signed in as <%= patientUser %></span>
+          <span class="rounded-full border border-slate-600 bg-slate-900/40 px-3 py-1.5 text-sm font-semibold text-slate-100">Blood group: <%= patientProfile.bloodGroup || 'Unknown' %></span>
+          <span class="rounded-full border border-slate-600 bg-slate-900/40 px-3 py-1.5 text-sm font-semibold text-slate-100">Hospital: <%= patientProfile.preferredHospital || 'Not set' %></span>
+          <span class="rounded-full border border-slate-600 bg-slate-900/40 px-3 py-1.5 text-sm font-semibold text-slate-100">Department: <%= patientProfile.preferredDepartment || 'General Medicine' %></span>
+          <span class="rounded-full border border-slate-600 bg-slate-900/40 px-3 py-1.5 text-sm font-semibold text-slate-100">Insurance: <%= patientProfile.insuranceProvider || 'Not added' %></span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-slate-600 bg-slate-900/50 p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-care-300">Realtime sync</p>
+          <div class="mt-2 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-sm text-slate-300">Updated</p>
+              <strong id="dashboard-clock" class="block font-display text-2xl text-white"><%= nextRegularCheckupFullLabel %></strong>
+            </div>
+            <span class="rounded-full border border-care-300/30 bg-care-400/10 px-3 py-1 text-sm font-semibold text-care-300" id="live-match-status">Live match <%= liveMatch.score %>%</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-300">Best current match: <span class="font-semibold text-white"><%= liveMatch.doctorName %></span> • <%= liveMatch.specialization %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6 grid gap-4 lg:grid-cols-12">
+    <article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-5 shadow-panel advanced-card lg:col-span-4 reveal-on-scroll">
+      <p class="text-sm uppercase tracking-wide text-slate-400">Medical record</p>
+      <strong class="mt-2 block font-display text-2xl text-white"><%= medicalSummary.conditionCount %> tracked condition<%= medicalSummary.conditionCount === 1 ? '' : 's' %></strong>
+      <p class="mt-1 text-slate-300"><%= medicalSummary.allergyCount %> allergy<%= medicalSummary.allergyCount === 1 ? '' : 'ies' %> on file</p>
+
+      <div class="mt-4 space-y-3">
+        <% if (medicalSummary.conditions.length) { %>
+          <% medicalSummary.conditions.forEach(function(item){ %>
+            <div class="rounded-xl border border-slate-700 bg-slate-900/40 p-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-semibold text-white"><%= item.condition %></p>
+                  <p class="text-xs text-slate-400">Diagnosed <%= item.diagnosedDate ? item.diagnosedDate.toLocaleDateString('en-IN') : 'recently' %></p>
+                </div>
+                <span class="rounded-full border border-care-300/30 bg-care-400/10 px-2.5 py-1 text-xs font-semibold text-care-300"><%= item.status %></span>
+              </div>
+            </div>
+          <% }) %>
+        <% } else { %>
+          <p class="rounded-xl border border-dashed border-slate-600 p-3 text-sm text-slate-300">No medical history saved yet. Add your medical record details from profile settings.</p>
+        <% } %>
+      </div>
+    </article>
+
+    <article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-5 shadow-panel advanced-card lg:col-span-4 reveal-on-scroll">
+      <p class="text-sm uppercase tracking-wide text-slate-400">Next regular check-up</p>
+      <strong class="mt-2 block font-display text-3xl text-white"><%= nextRegularCheckupLabel %></strong>
+      <p class="mt-1 text-slate-300">Recommended follow-up based on your care history and the latest appointment plan.</p>
+      <div class="mt-4 grid gap-2 rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm text-slate-400">Target date</span>
+          <span class="text-sm font-semibold text-white" id="next-checkup-date"><%= nextRegularCheckupFullLabel %></span>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm text-slate-400">Appointment slot</span>
+          <span class="text-sm font-semibold text-white"><%= nextAppointmentTimeLabel %></span>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm text-slate-400">Current countdown</span>
+          <span class="text-sm font-semibold text-care-300" id="checkup-countdown">Loading...</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="rounded-2xl border border-slate-700 bg-slate-800/45 p-5 shadow-panel advanced-card lg:col-span-4 reveal-on-scroll">
+      <p class="text-sm uppercase tracking-wide text-slate-400">Live match</p>
+      <strong class="mt-2 block font-display text-3xl text-white"><%= liveMatch.score %>%</strong>
+      <p class="mt-1 text-slate-300">Realtime best-fit specialist for your next visit.</p>
+
+      <div class="mt-4 space-y-3 rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm text-slate-400">Matched specialist</span>
+          <span class="text-sm font-semibold text-white"><%= liveMatch.doctorName %></span>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm text-slate-400">Department</span>
+          <span class="text-sm font-semibold text-white"><%= liveMatch.specialization %></span>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm text-slate-400">Slot status</span>
+          <span class="text-sm font-semibold text-care-300" id="match-pulse"><%= liveMatch.appointmentStatus %></span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="symptom-triage" class="mt-6 rounded-3xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel advanced-card reveal-on-scroll">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5">
+        <p class="text-sm font-semibold uppercase tracking-widest text-care-300">Symptom triage</p>
+        <h3 class="mt-1 font-display text-2xl font-bold text-white">Describe your symptoms</h3>
+        <p class="mt-2 text-slate-300">Type what you feel, and the system will identify the most likely disease field and assign matching doctors in real time.</p>
+
+        <form action="/patient/symptom-triage" method="POST" class="mt-5 space-y-4">
+          <div>
+            <label for="symptoms" class="mb-2 block text-sm font-semibold text-slate-200">Symptoms</label>
+            <textarea id="symptoms" name="symptoms" rows="6" class="w-full rounded-2xl border border-slate-600 bg-slate-900/60 px-4 py-3 text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-care-300 focus:ring-2 focus:ring-care-300/20" placeholder="Example: chest pain, breathlessness, dizziness, and palpitations"><%= symptomInput || '' %></textarea>
+          </div>
+          <button type="submit" class="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-care-400 to-care-500 px-5 py-3 text-sm font-bold text-slatecore-900 transition hover:brightness-110 cta-breath">Identify field and assign doctors</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-7">
+        <% if (triageData) { %>
+          <div class="grid gap-4 md:grid-cols-3">
+            <article class="rounded-2xl border border-care-300/30 bg-care-400/10 p-4">
+              <p class="text-xs font-semibold uppercase tracking-widest text-care-300">Detected field</p>
+              <strong class="mt-2 block font-display text-2xl text-white"><%= triageData.fieldLabel %></strong>
+            </article>
+            <article class="rounded-2xl border border-care-300/30 bg-care-400/10 p-4">
+              <p class="text-xs font-semibold uppercase tracking-widest text-care-300">Confidence</p>
+              <strong class="mt-2 block font-display text-2xl text-white"><%= triageData.confidence %>%</strong>
+            </article>
+            <article class="rounded-2xl border border-care-300/30 bg-care-400/10 p-4">
+              <p class="text-xs font-semibold uppercase tracking-widest text-care-300">Urgency</p>
+              <strong class="mt-2 block font-display text-2xl text-white"><%= triageData.urgency %></strong>
+            </article>
+          </div>
+
+          <div class="mt-4 rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+            <p class="text-sm font-semibold uppercase tracking-wide text-slate-400">Matched keywords</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <% if (triageData.keywords.length) { %>
+                <% triageData.keywords.forEach(function(keyword){ %>
+                  <span class="rounded-full border border-slate-600 bg-slate-800/60 px-3 py-1.5 text-sm font-semibold text-slate-100"><%= keyword %></span>
+                <% }) %>
+              <% } else { %>
+                <span class="text-sm text-slate-300">No keywords matched.</span>
+              <% } %>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <p class="text-sm font-semibold uppercase tracking-wide text-slate-400">Suggested doctors</p>
+            <div class="mt-3 grid gap-3 xl:grid-cols-2">
+              <% triageData.suggestions.forEach(function(doctor){ %>
+                <article class="rounded-2xl border border-slate-700 bg-slate-900/45 p-4 advanced-card">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-display text-lg font-bold text-white"><%= doctor.doctorName %></h4>
+                      <p class="text-sm text-slate-300"><%= doctor.specialization %> • <%= doctor.hospital %></p>
+                    </div>
+                    <span class="rounded-full border border-care-300/30 bg-care-400/10 px-2.5 py-1 text-xs font-semibold text-care-300"><%= doctor.score %>% match</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap gap-2 text-sm text-slate-300">
+                    <span class="rounded-full border border-slate-600 bg-slate-800/60 px-3 py-1"><%= doctor.experience %></span>
+                    <span class="rounded-full border border-slate-600 bg-slate-800/60 px-3 py-1">★ <%= doctor.rating %></span>
+                    <span class="rounded-full border border-slate-600 bg-slate-800/60 px-3 py-1"><%= doctor.fee %></span>
+                  </div>
+                </article>
+              <% }) %>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="rounded-2xl border border-dashed border-slate-600 bg-slate-900/30 p-5 text-slate-300">
+            Submit your symptoms to see a live field match and doctor assignment here.
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6 rounded-3xl border border-slate-700 bg-slate-800/45 p-6 shadow-panel advanced-card reveal-on-scroll">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-widest text-care-300">Care details</p>
+        <h3 class="mt-1 font-display text-2xl font-bold text-white">Your medical record</h3>
+      </div>
+      <p class="text-sm text-slate-300">Next appointment: <span class="font-semibold text-white"><%= nextAppointmentLabel %></span> at <span class="font-semibold text-white"><%= nextAppointmentTimeLabel %></span></p>
+    </div>
+
+    <div class="mt-5 grid gap-4 lg:grid-cols-2">
+      <div class="rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+        <h4 class="font-display text-lg font-semibold text-white">Allergies</h4>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <% if (medicalSummary.allergies.length) { %>
+            <% medicalSummary.allergies.forEach(function(allergy){ %>
+              <span class="rounded-full border border-slate-600 bg-slate-800/60 px-3 py-1.5 text-sm font-semibold text-slate-100"><%= allergy %></span>
+            <% }) %>
+          <% } else { %>
+            <span class="text-sm text-slate-300">No allergies recorded.</span>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+        <h4 class="font-display text-lg font-semibold text-white">Important care note</h4>
+        <p class="mt-3 text-slate-300"><%= patientProfile.careNotes || 'Keep your medical history updated so the care team can match you with the right specialist in real time.' %></p>
+        <div class="mt-4 grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
+          <p><span class="font-semibold text-white">Preferred doctor:</span> <%= patientProfile.preferredDoctor || 'Not set' %></p>
+          <p><span class="font-semibold text-white">Preferred department:</span> <%= patientProfile.preferredDepartment || 'General Medicine' %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (function () {
+    var checkupDateText = "<%= nextRegularCheckupDate ? nextRegularCheckupDate.toISOString() : '' %>";
+    var nextCheckupEl = document.getElementById("checkup-countdown");
+    var clockEl = document.getElementById("dashboard-clock");
+    var matchPulseEl = document.getElementById("match-pulse");
+
+    function formatCountdown(targetDate) {
+      if (!targetDate || Number.isNaN(targetDate.getTime())) {
+        return "Not scheduled";
+      }
+
+      var diff = targetDate.getTime() - Date.now();
+      if (diff <= 0) {
+        return "Due now";
+      }
+
+      var totalMinutes = Math.floor(diff / 60000);
+      var days = Math.floor(totalMinutes / 1440);
+      var hours = Math.floor((totalMinutes % 1440) / 60);
+      var minutes = totalMinutes % 60;
+
+      if (days > 0) {
+        return days + "d " + hours + "h remaining";
+      }
+
+      if (hours > 0) {
+        return hours + "h " + minutes + "m remaining";
+      }
+
+      return minutes + "m remaining";
+    }
+
+    function tick() {
+      var now = new Date();
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      if (matchPulseEl) {
+        matchPulseEl.textContent = now.getSeconds() % 2 === 0 ? "syncing" : "live";
+      }
+
+      if (nextCheckupEl) {
+        var parsedDate = checkupDateText ? new Date(checkupDateText) : null;
+        nextCheckupEl.textContent = formatCountdown(parsedDate);
+      }
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  })();
+</script>
+
+</body>
+</html>
